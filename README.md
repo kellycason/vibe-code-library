@@ -1,23 +1,34 @@
 # Power Platform Vibe Code Library
 
-Installable agent skills for AI-assisted (&ldquo;vibe&rdquo;) coding on the
-Microsoft Power Platform. Each skill teaches a coding agent how to build,
-secure, deploy, and validate real solutions.
+A plugin marketplace for AI-assisted (&ldquo;vibe&rdquo;) coding on the
+Microsoft Power Platform. Each plugin bundles agent skills that teach a coding
+agent how to build, secure, deploy, and validate real solutions.
 
 **Landing page:** https://kellycason.github.io/vibe-code-library/
 
 Looking for reference guides and one-pagers instead? See the
 [Power Platform Docs](https://kellycason.github.io/docs/).
 
-## Skills
+## Install as plugins
 
-| Skill | Browse | Install |
-| --- | --- | --- |
-| Copilot Studio Agent Engineering | [Open package](skills/copilot-studio-agent-engineering/) | [Download latest ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/copilot-studio-agent-engineering.zip) |
-| Power Pages Code Site | [Open package](skills/power-pages-code-site/) | [Download latest ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/power-pages-code-site.zip) |
-| Power Platform Code Apps | [Open package](skills/power-platform-code-apps/) | [Download latest ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/power-platform-code-apps.zip) |
+Add the marketplace once, then install any plugin:
 
-## Copilot Studio Agent Engineering
+```text
+/plugin marketplace add kellycason/vibe-code-library
+/plugin install copilot-studio@vibe-code-library
+/plugin install power-pages@vibe-code-library
+/plugin install code-apps@vibe-code-library
+```
+
+## Plugins
+
+| Plugin | Skill | Browse | Manual ZIP |
+| --- | --- | --- | --- |
+| `copilot-studio` | Copilot Studio Agent Engineering | [Open](plugins/copilot-studio/skills/copilot-studio-agent-engineering/) | [ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/copilot-studio-agent-engineering.zip) |
+| `power-pages` | Power Pages Code Site | [Open](plugins/power-pages/skills/power-pages-code-site/) | [ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/power-pages-code-site.zip) |
+| `code-apps` | Power Platform Code Apps | [Open](plugins/code-apps/skills/power-platform-code-apps/) | [ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/power-platform-code-apps.zip) |
+
+## copilot-studio
 
 Helps coding agents preserve YAML identities, ground answers in actual source
 material, audit trigger and dialog behavior, wire conversational files to Power
@@ -26,22 +37,17 @@ authoring success from runtime correctness.
 
 Short link: https://kellycason.github.io/vibe-code-library/#copilot-studio-agent-engineering
 
-Install it in one workspace at:
-
 ```text
-.github/skills/copilot-studio-agent-engineering/
+/plugin install copilot-studio@vibe-code-library
 ```
 
-Or install it globally at:
+Prefer a manual install? Unzip the ZIP into
+`.github/skills/copilot-studio-agent-engineering/` for one workspace or
+`~/.copilot/skills/copilot-studio-agent-engineering/` globally. See the
+[skill README](plugins/copilot-studio/skills/copilot-studio-agent-engineering/README.md)
+for installers, version pinning, updates, and example prompts.
 
-```text
-~/.copilot/skills/copilot-studio-agent-engineering/
-```
-
-See the [skill README](skills/copilot-studio-agent-engineering/README.md) for
-installers, version pinning, updates, and example prompts.
-
-## Power Pages Code Site
+## power-pages
 
 Helps coding agents build, secure, deploy, debug, and validate React/Vite Power
 Pages SPA code sites, including Dataverse, Server Logic, and SharePoint document
@@ -49,22 +55,17 @@ management.
 
 Short link: https://kellycason.github.io/vibe-code-library/#power-pages-code-site
 
-Install it in one workspace at:
-
 ```text
-.github/skills/power-pages-code-site/
+/plugin install power-pages@vibe-code-library
 ```
 
-Or install it globally at:
+Prefer a manual install? Unzip the ZIP into
+`.github/skills/power-pages-code-site/` for one workspace or
+`~/.copilot/skills/power-pages-code-site/` globally. See the
+[skill README](plugins/power-pages/skills/power-pages-code-site/README.md) for
+installers, version pinning, updates, and example prompts.
 
-```text
-~/.copilot/skills/power-pages-code-site/
-```
-
-See the [skill README](skills/power-pages-code-site/README.md) for installers,
-version pinning, updates, and example prompts.
-
-## Power Platform Code Apps
+## code-apps
 
 Helps coding agents scaffold, authenticate, connect, deploy, debug, and validate
 React/Vite Power Apps code apps hosted on Power Platform. It covers Dataverse,
@@ -73,20 +74,15 @@ GCC/sovereign targeting, and ALM.
 
 Short link: https://kellycason.github.io/vibe-code-library/#power-platform-code-apps
 
-Install it in one workspace at:
-
 ```text
-.github/skills/power-platform-code-apps/
+/plugin install code-apps@vibe-code-library
 ```
 
-Or install it globally at:
-
-```text
-~/.copilot/skills/power-platform-code-apps/
-```
-
-See the [skill README](skills/power-platform-code-apps/README.md) for installers,
-version pinning, updates, and example prompts.
+Prefer a manual install? Unzip the ZIP into
+`.github/skills/power-platform-code-apps/` for one workspace or
+`~/.copilot/skills/power-platform-code-apps/` globally. See the
+[skill README](plugins/code-apps/skills/power-platform-code-apps/README.md) for
+installers, version pinning, updates, and example prompts.
 
 ## Contributing
 

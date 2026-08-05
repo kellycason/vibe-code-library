@@ -37,6 +37,6 @@ jobs:
             --exclude '^https://github.com/kellycason/vibe-code-library/releases/'
             README.md
             index.html
-            skills/power-pages-code-site/README.md
-            skills/power-platform-code-apps/README.md
-            skills/copilot-studio-agent-engineering/README.md
+            plugins/power-pages/skills/power-pages-code-site/README.md
+            plugins/code-apps/skills/power-platform-code-apps/README.md
+            plugins/copilot-studio/skills/copilot-studio-agent-engineering/README.md

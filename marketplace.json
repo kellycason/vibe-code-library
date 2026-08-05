@@ -1,0 +1,24 @@
+{
+  "name": "vibe-code-library",
+  "owner": {
+    "name": "Kelly Cason"
+  },
+  "metadata": {
+    "description": "Vibe coding plugins for Power Platform development with GitHub Copilot and Claude Code — reusable skills for Copilot Studio, Power Pages, and Power Apps code apps.",
+    "pluginRoot": "."
+  },
+  "plugins": [
+    {
+      "name": "copilot-studio",
+      "source": "./plugins/copilot-studio"
+    },
+    {
+      "name": "power-pages",
+      "source": "./plugins/power-pages"
+    },
+    {
+      "name": "code-apps",
+      "source": "./plugins/code-apps"
+    }
+  ]
+}

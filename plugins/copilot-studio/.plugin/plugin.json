@@ -1,0 +1,24 @@
+{
+  "name": "copilot-studio",
+  "version": "1.1.1",
+  "description": "Build, edit, audit, ground, validate, push, and test Microsoft Copilot Studio YAML agents safely. Preserves source integrity and agent identity, audits routing and dialogs, wires conversational files to Power Automate, verifies transactions and custom channels, and distinguishes valid YAML from correct runtime behavior.",
+  "author": {
+    "name": "Kelly Cason",
+    "url": "https://github.com/kellycason"
+  },
+  "homepage": "https://github.com/kellycason/vibe-code-library/",
+  "repository": "https://github.com/kellycason/vibe-code-library/",
+  "license": "MIT",
+  "keywords": [
+    "copilot-studio",
+    "agent-engineering",
+    "mcs-yaml",
+    "adaptive-dialog",
+    "power-automate",
+    "power-fx",
+    "direct-line",
+    "alm",
+    "grounding",
+    "knowledge-sources"
+  ]
+}

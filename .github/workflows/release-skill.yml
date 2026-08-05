@@ -25,12 +25,12 @@ jobs:
         run: |
           node scripts/validate-skill.mjs
           case "${GITHUB_REF_NAME}" in
-            power-pages-code-site-v*) skill="power-pages-code-site" ;;
-            power-platform-code-apps-v*) skill="power-platform-code-apps" ;;
-            copilot-studio-agent-engineering-v*) skill="copilot-studio-agent-engineering" ;;
+            power-pages-code-site-v*) skill="power-pages-code-site"; plugin="power-pages" ;;
+            power-platform-code-apps-v*) skill="power-platform-code-apps"; plugin="code-apps" ;;
+            copilot-studio-agent-engineering-v*) skill="copilot-studio-agent-engineering"; plugin="copilot-studio" ;;
             *) echo "Unsupported skill tag ${GITHUB_REF_NAME}." >&2; exit 1 ;;
           esac
-          version="$(tr -d '[:space:]' < "skills/${skill}/VERSION")"
+          version="$(tr -d '[:space:]' < "plugins/${plugin}/skills/${skill}/VERSION")"
           expected="${skill}-v${version}"
           if [[ "${GITHUB_REF_NAME}" != "${expected}" ]]; then
             echo "Tag ${GITHUB_REF_NAME} does not match VERSION ${version}." >&2
@@ -41,8 +41,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p release
-          for skill in power-pages-code-site power-platform-code-apps copilot-studio-agent-engineering; do
-            cp -R "skills/${skill}" "release/${skill}"
+          for pair in "power-pages-code-site:power-pages" "power-platform-code-apps:code-apps" "copilot-studio-agent-engineering:copilot-studio"; do
+            skill="${pair%%:*}"
+            plugin="${pair##*:}"
+            cp -R "plugins/${plugin}/skills/${skill}" "release/${skill}"
             (
               cd release
               zip -r "../${skill}.zip" "${skill}"

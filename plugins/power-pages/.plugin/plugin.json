@@ -1,0 +1,24 @@
+{
+  "name": "power-pages",
+  "version": "1.0.0",
+  "description": "Build, extend, secure, deploy, debug, or review Microsoft Power Pages SPA code sites using React, Vite, Dataverse, PAC CLI, Web API, Server Logic, SharePoint, and Microsoft Graph — including table permissions, authentication, document integration, and end-to-end portal validation.",
+  "author": {
+    "name": "Kelly Cason",
+    "url": "https://github.com/kellycason"
+  },
+  "homepage": "https://github.com/kellycason/vibe-code-library/",
+  "repository": "https://github.com/kellycason/vibe-code-library/",
+  "license": "MIT",
+  "keywords": [
+    "power-pages",
+    "code-sites",
+    "spa",
+    "react",
+    "vite",
+    "dataverse",
+    "web-api",
+    "server-logic",
+    "sharepoint",
+    "pac-cli"
+  ]
+}

@@ -78,7 +78,7 @@
     </div>
     <p class="eyebrow">Microsoft Power Platform</p>
     <h1>Power Platform Vibe Code Library</h1>
-    <p class="lede">Installable agent skills for AI-assisted (&ldquo;vibe&rdquo;) coding on the Power Platform. Each skill teaches a coding agent how to build, secure, deploy, and validate real solutions &mdash; Copilot Studio agents, Power Pages code sites, and Power Apps code apps.</p>
+    <p class="lede">A plugin marketplace for AI-assisted (&ldquo;vibe&rdquo;) coding on the Power Platform. Each plugin bundles agent skills that teach a coding agent how to build, secure, deploy, and validate real solutions &mdash; Copilot Studio agents, Power Pages code sites, and Power Apps code apps.</p>
 
     <nav class="product-nav" aria-label="Sections">
       <a href="#copilot-studio">Copilot Studio</a>
@@ -89,22 +89,24 @@
     </nav>
 
     <p class="callout">
-      Each skill installs into a coding agent at
-      <code>.github/skills/&lt;skill-name&gt;/</code> for one workspace or
-      <code>~/.copilot/skills/&lt;skill-name&gt;/</code> globally. Download a ZIP below, or use the
-      cross-platform install scripts in each skill&rsquo;s README.
+      Add the marketplace once with
+      <code>/plugin marketplace add kellycason/vibe-code-library</code>, then install any plugin with
+      <code>/plugin install &lt;plugin&gt;@vibe-code-library</code> (for example
+      <code>/plugin install copilot-studio@vibe-code-library</code>). Prefer a manual install? Download a
+      skill ZIP below and unzip it into <code>.github/skills/&lt;skill-name&gt;/</code> for one workspace or
+      <code>~/.copilot/skills/&lt;skill-name&gt;/</code> globally.
     </p>
 
     <section class="product-section" id="copilot-studio">
       <div class="product-head">
         <h2>Copilot Studio</h2>
-        <p>Agent engineering for Microsoft Copilot Studio YAML agents.</p>
+        <p>Agent engineering for Microsoft Copilot Studio YAML agents. Install: <code>/plugin install copilot-studio@vibe-code-library</code></p>
       </div>
       <div class="grid">
         <div class="card" id="copilot-studio-agent-engineering">
-          <h2><a href="skills/copilot-studio-agent-engineering/README.md">Copilot Studio Agent Engineering</a></h2>
+          <h2><a href="plugins/copilot-studio/skills/copilot-studio-agent-engineering/README.md">Copilot Studio Agent Engineering</a></h2>
           <p>Build, ground, validate, sync, and test Copilot Studio YAML agents &mdash; including file-to-flow transactions and custom channels &mdash; while preserving agent identities and distinguishing authoring success from runtime correctness.</p>
-          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/copilot-studio-agent-engineering.zip">Download ZIP</a><a href="skills/copilot-studio-agent-engineering/references/lifecycle-and-tests.md">Guide</a></div>
+          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/copilot-studio-agent-engineering.zip">Download ZIP</a><a href="plugins/copilot-studio/skills/copilot-studio-agent-engineering/references/lifecycle-and-tests.md">Guide</a></div>
         </div>
       </div>
     </section>
@@ -112,13 +114,13 @@
     <section class="product-section" id="power-pages">
       <div class="product-head">
         <h2>Power Pages</h2>
-        <p>Building and operating Power Pages code sites.</p>
+        <p>Building and operating Power Pages code sites. Install: <code>/plugin install power-pages@vibe-code-library</code></p>
       </div>
       <div class="grid">
         <div class="card" id="power-pages-code-site">
-          <h2><a href="skills/power-pages-code-site/README.md">Power Pages Code Site</a></h2>
+          <h2><a href="plugins/power-pages/skills/power-pages-code-site/README.md">Power Pages Code Site</a></h2>
           <p>Build, secure, deploy, and troubleshoot React/Vite Power Pages SPA sites with Dataverse, Server Logic, and SharePoint document management.</p>
-          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/power-pages-code-site.zip">Download ZIP</a><a href="skills/power-pages-code-site/references/power-pages-code-site-scaffolding-guide.md">Guide</a></div>
+          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/power-pages-code-site.zip">Download ZIP</a><a href="plugins/power-pages/skills/power-pages-code-site/references/power-pages-code-site-scaffolding-guide.md">Guide</a></div>
         </div>
       </div>
     </section>
@@ -126,13 +128,13 @@
     <section class="product-section" id="code-apps">
       <div class="product-head">
         <h2>Code Apps</h2>
-        <p>Building and hosting Power Apps code apps on Power Platform.</p>
+        <p>Building and hosting Power Apps code apps on Power Platform. Install: <code>/plugin install code-apps@vibe-code-library</code></p>
       </div>
       <div class="grid">
         <div class="card" id="power-platform-code-apps">
-          <h2><a href="skills/power-platform-code-apps/README.md">Power Apps Code Apps</a></h2>
+          <h2><a href="plugins/code-apps/skills/power-platform-code-apps/README.md">Power Apps Code Apps</a></h2>
           <p>Scaffold, authenticate, connect, deploy, and troubleshoot React/Vite code apps with Dataverse, generated TypeScript services, Power Platform connectors, Copilot Studio, GCC/sovereign targeting, and ALM.</p>
-          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/power-platform-code-apps.zip">Download ZIP</a><a href="skills/power-platform-code-apps/references/power-platform-code-apps-field-guide.md">Guide</a></div>
+          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/power-platform-code-apps.zip">Download ZIP</a><a href="plugins/code-apps/skills/power-platform-code-apps/references/power-platform-code-apps-field-guide.md">Guide</a></div>
         </div>
       </div>
     </section>

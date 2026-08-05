@@ -1,0 +1,24 @@
+{
+  "name": "code-apps",
+  "version": "1.0.0",
+  "description": "Build, extend, connect, authenticate, deploy, debug, or review Microsoft Power Apps code apps hosted on Power Platform — scaffolding React/Vite apps, configuring power.config.json, using the power-apps CLI or pac code, connecting Dataverse and connectors, generated TypeScript services, file columns, Copilot Studio, GCC/sovereign targeting, and ALM.",
+  "author": {
+    "name": "Kelly Cason",
+    "url": "https://github.com/kellycason"
+  },
+  "homepage": "https://github.com/kellycason/vibe-code-library/",
+  "repository": "https://github.com/kellycason/vibe-code-library/",
+  "license": "MIT",
+  "keywords": [
+    "code-apps",
+    "power-apps",
+    "react",
+    "vite",
+    "typescript",
+    "dataverse",
+    "connectors",
+    "pac-cli",
+    "gcc",
+    "alm"
+  ]
+}

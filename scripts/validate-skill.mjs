@@ -7,6 +7,7 @@ const errors = []
 const skills = [
   {
     name: 'power-pages-code-site',
+    plugin: 'power-pages',
     guide: 'references/power-pages-code-site-scaffolding-guide.md',
     requiredTerms: [
       'Sites.Selected',
@@ -18,6 +19,7 @@ const skills = [
   },
   {
     name: 'power-platform-code-apps',
+    plugin: 'code-apps',
     guide: 'references/power-platform-code-apps-field-guide.md',
     requiredTerms: [
       'power-apps init',
@@ -30,6 +32,7 @@ const skills = [
   },
   {
     name: 'copilot-studio-agent-engineering',
+    plugin: 'copilot-studio',
     guides: [
       'references/baseline-gap-analysis.md',
       'references/identity-and-authoring.md',
@@ -90,7 +93,7 @@ async function filesUnder(directory) {
 const summaries = []
 
 for (const definition of skills) {
-  const skillRoot = path.join(root, 'skills', definition.name)
+  const skillRoot = path.join(root, 'plugins', definition.plugin, 'skills', definition.name)
   const skillFile = path.join(skillRoot, 'SKILL.md')
   const guidePaths = definition.guides || [definition.guide]
   const guideFiles = guidePaths.map((guide) => path.join(skillRoot, guide))
@@ -146,6 +149,33 @@ for (const definition of skills) {
   }
 
   summaries.push(`${definition.name} ${version}: ${packageFiles.length} files, ${guide.length} guide characters`)
+
+  const manifestPath = path.join(root, 'plugins', definition.plugin, '.plugin', 'plugin.json')
+  let manifest
+  try {
+    manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
+  } catch {
+    fail(`${definition.plugin}: plugins/${definition.plugin}/.plugin/plugin.json is missing or not valid JSON.`)
+  }
+  if (manifest) {
+    if (manifest.name !== definition.plugin) fail(`${definition.plugin}: plugin.json name must match the plugin folder.`)
+    if (manifest.version !== version) fail(`${definition.plugin}: plugin.json version ${manifest.version} must match skill VERSION ${version}.`)
+    if (!manifest.description) fail(`${definition.plugin}: plugin.json description is required.`)
+  }
+}
+
+let marketplace
+try {
+  marketplace = JSON.parse(await readFile(path.join(root, 'marketplace.json'), 'utf8'))
+} catch {
+  fail('marketplace.json is missing or not valid JSON.')
+}
+if (marketplace) {
+  if (!marketplace.name) fail('marketplace.json must have a name.')
+  const listed = new Set((marketplace.plugins || []).map((plugin) => plugin.name))
+  for (const definition of skills) {
+    if (!listed.has(definition.plugin)) fail(`marketplace.json does not list plugin ${definition.plugin}.`)
+  }
 }
 
 if (errors.length) {

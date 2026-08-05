@@ -28,17 +28,39 @@ Never commit:
 Use explicit placeholders such as `<environment-url>`, `<website-id>`,
 `<relationship-schema-name>`, and `<portal-graph-client-id>`.
 
-## Updating The Skill
+## Repository layout
 
-1. Edit the canonical files under the applicable `skills/<skill-name>/` folder.
+The library is an Open Plugins marketplace. `marketplace.json` at the root lists
+each plugin, and every plugin lives under `plugins/<plugin>/`:
+
+```text
+marketplace.json
+plugins/<plugin>/.plugin/plugin.json
+plugins/<plugin>/skills/<skill-name>/{SKILL.md,VERSION,CHANGELOG.md,references/}
+```
+
+Current plugin-to-skill mapping:
+
+| Plugin | Skill folder |
+| --- | --- |
+| `copilot-studio` | `copilot-studio-agent-engineering` |
+| `power-pages` | `power-pages-code-site` |
+| `code-apps` | `power-platform-code-apps` |
+
+## Updating a skill
+
+1. Edit the canonical files under the applicable
+   `plugins/<plugin>/skills/<skill-name>/` folder.
 2. Keep `SKILL.md` compact. Put detailed knowledge in `references/`.
-3. Run `node scripts/validate-skill.mjs`.
-4. Update `CHANGELOG.md`.
-5. Bump `VERSION` using semantic versioning:
+3. Bump the skill `VERSION` using semantic versioning:
    - Patch: corrections or clearer guidance.
    - Minor: a new validated workflow or integration.
    - Major: a breaking package or workflow change.
-6. Open a pull request describing documentation evidence and runtime evidence
+4. Update the skill `CHANGELOG.md`.
+5. Update `version` in the plugin's `plugins/<plugin>/.plugin/plugin.json` to
+   match the new skill `VERSION` (the validator enforces this).
+6. Run `node scripts/validate-skill.mjs`.
+7. Open a pull request describing documentation evidence and runtime evidence
    separately.
 
 ## Release
@@ -58,4 +80,4 @@ copilot-studio-agent-engineering-v<version>
 ```
 
 The release workflow validates every skill and publishes all ZIP packages so
-the landing page's latest-release links remain valid.
+the landing page's latest-release links and manual installs remain valid.
