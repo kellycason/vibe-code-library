@@ -1,0 +1,42 @@
+name: Validate content
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate Agent Skill
+        run: node scripts/validate-skill.mjs
+
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check public links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 2
+            --exclude '^https://github.com/kellycason/vibe-code-library/releases/'
+            README.md
+            index.html
+            skills/power-pages-code-site/README.md
+            skills/power-platform-code-apps/README.md
+            skills/copilot-studio-agent-engineering/README.md

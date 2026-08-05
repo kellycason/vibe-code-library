@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Power Platform Vibe Code Library</title>
+  <style>
+    :root {
+      --ms-bg: #ffffff;
+      --ms-alt: #f5f5f5;
+      --ms-border: #e1dfdd;
+      --ms-text: #242424;
+      --ms-heading: #1b1a19;
+      --ms-muted: #605e5c;
+      --ms-blue: #0067b8;
+      --ms-blue-dark: #005a9e;
+      --ms-blue-soft: #eff6fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ms-text);
+      background: var(--ms-alt);
+      font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ms-blue); text-decoration: none; }
+    a:hover { color: var(--ms-blue-dark); text-decoration: underline; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 48px 24px 64px; }
+    .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+    .brand-name { color: #5e5e5e; font-size: 19px; font-weight: 600; }
+    .eyebrow { margin: 0 0 6px; color: var(--ms-blue); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--ms-heading); font-size: 34px; font-weight: 700; }
+    .lede { margin: 12px 0 32px; color: var(--ms-muted); font-size: 16px; max-width: 42em; }
+    .product-nav { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 34px; padding-bottom: 14px; border-bottom: 1px solid var(--ms-border); font-size: 14px; font-weight: 600; }
+    .product-nav .spacer { flex: 1; }
+    .product-nav .xlink { color: var(--ms-muted); font-weight: 600; }
+    .callout { margin: 0 0 34px; padding: 16px 18px; border: 1px solid var(--ms-border); border-left: 3px solid var(--ms-blue); border-radius: 6px; background: var(--ms-blue-soft); color: var(--ms-text); font-size: 14px; }
+    .callout code { background: #dcecf9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .product-section + .product-section { margin-top: 40px; }
+    .product-head { margin-bottom: 14px; }
+    .product-head h2 { margin: 0 0 4px; color: var(--ms-heading); font-size: 22px; }
+    .product-head p { margin: 0; color: var(--ms-muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      position: relative;
+      display: block;
+      padding: 20px;
+      border: 1px solid var(--ms-border);
+      border-top: 3px solid var(--ms-blue);
+      border-radius: 8px;
+      background: var(--ms-bg);
+      box-shadow: 0 1.6px 3.6px rgba(0,0,0,0.08), 0 0.3px 0.9px rgba(0,0,0,0.06);
+    }
+    .card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.12); }
+    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .card h2 a { color: var(--ms-heading); text-decoration: none; }
+    .card h2 a::after { content: ""; position: absolute; inset: 0; }
+    .card:hover h2 a { color: var(--ms-blue); }
+    .card p { margin: 0 0 14px; color: var(--ms-muted); font-size: 14px; }
+    .card .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; font-weight: 600; }
+    .card .links .view { color: var(--ms-blue); }
+    .card .links a { color: var(--ms-blue); position: relative; z-index: 1; }
+    .foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--ms-border); color: var(--ms-muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand" aria-label="Microsoft">
+      <svg width="21" height="21" viewBox="0 0 21 21" aria-hidden="true">
+        <rect x="0" y="0" width="10" height="10" fill="#F25022"/>
+        <rect x="11" y="0" width="10" height="10" fill="#7FBA00"/>
+        <rect x="0" y="11" width="10" height="10" fill="#00A4EF"/>
+        <rect x="11" y="11" width="10" height="10" fill="#FFB900"/>
+      </svg>
+      <span class="brand-name">Microsoft</span>
+    </div>
+    <p class="eyebrow">Microsoft Power Platform</p>
+    <h1>Power Platform Vibe Code Library</h1>
+    <p class="lede">Installable agent skills for AI-assisted (&ldquo;vibe&rdquo;) coding on the Power Platform. Each skill teaches a coding agent how to build, secure, deploy, and validate real solutions &mdash; Copilot Studio agents, Power Pages code sites, and Power Apps code apps.</p>
+
+    <nav class="product-nav" aria-label="Sections">
+      <a href="#copilot-studio">Copilot Studio</a>
+      <a href="#power-pages">Power Pages</a>
+      <a href="#code-apps">Code Apps</a>
+      <span class="spacer"></span>
+      <a class="xlink" href="https://kellycason.github.io/docs/">Reference Docs &rsaquo;</a>
+    </nav>
+
+    <p class="callout">
+      Each skill installs into a coding agent at
+      <code>.github/skills/&lt;skill-name&gt;/</code> for one workspace or
+      <code>~/.copilot/skills/&lt;skill-name&gt;/</code> globally. Download a ZIP below, or use the
+      cross-platform install scripts in each skill&rsquo;s README.
+    </p>
+
+    <section class="product-section" id="copilot-studio">
+      <div class="product-head">
+        <h2>Copilot Studio</h2>
+        <p>Agent engineering for Microsoft Copilot Studio YAML agents.</p>
+      </div>
+      <div class="grid">
+        <div class="card" id="copilot-studio-agent-engineering">
+          <h2><a href="skills/copilot-studio-agent-engineering/README.md">Copilot Studio Agent Engineering</a></h2>
+          <p>Build, ground, validate, sync, and test Copilot Studio YAML agents &mdash; including file-to-flow transactions and custom channels &mdash; while preserving agent identities and distinguishing authoring success from runtime correctness.</p>
+          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/copilot-studio-agent-engineering.zip">Download ZIP</a><a href="skills/copilot-studio-agent-engineering/references/lifecycle-and-tests.md">Guide</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-section" id="power-pages">
+      <div class="product-head">
+        <h2>Power Pages</h2>
+        <p>Building and operating Power Pages code sites.</p>
+      </div>
+      <div class="grid">
+        <div class="card" id="power-pages-code-site">
+          <h2><a href="skills/power-pages-code-site/README.md">Power Pages Code Site</a></h2>
+          <p>Build, secure, deploy, and troubleshoot React/Vite Power Pages SPA sites with Dataverse, Server Logic, and SharePoint document management.</p>
+          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/power-pages-code-site.zip">Download ZIP</a><a href="skills/power-pages-code-site/references/power-pages-code-site-scaffolding-guide.md">Guide</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-section" id="code-apps">
+      <div class="product-head">
+        <h2>Code Apps</h2>
+        <p>Building and hosting Power Apps code apps on Power Platform.</p>
+      </div>
+      <div class="grid">
+        <div class="card" id="power-platform-code-apps">
+          <h2><a href="skills/power-platform-code-apps/README.md">Power Apps Code Apps</a></h2>
+          <p>Scaffold, authenticate, connect, deploy, and troubleshoot React/Vite code apps with Dataverse, generated TypeScript services, Power Platform connectors, Copilot Studio, GCC/sovereign targeting, and ALM.</p>
+          <div class="links"><span class="view">Browse package &rsaquo;</span><a href="https://github.com/kellycason/vibe-code-library/releases/latest/download/power-platform-code-apps.zip">Download ZIP</a><a href="skills/power-platform-code-apps/references/power-platform-code-apps-field-guide.md">Guide</a></div>
+        </div>
+      </div>
+    </section>
+
+    <p class="foot">Community tooling under the MIT License. Product behavior and availability can change; confirm current details in official Microsoft documentation and your target environment. Looking for reference guides and one-pagers? See the <a href="https://kellycason.github.io/docs/">Power Platform Docs</a>.</p>
+  </main>
+  <script>
+    document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((link) => {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+  </script>
+</body>
+</html>
