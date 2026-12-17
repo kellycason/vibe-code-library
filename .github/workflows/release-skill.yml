@@ -6,6 +6,7 @@ on:
       - power-pages-code-site-v*
       - power-platform-code-apps-v*
       - copilot-studio-agent-engineering-v*
+      - access-to-power-platform-v*
 
 permissions:
   contents: write
@@ -28,6 +29,7 @@ jobs:
             power-pages-code-site-v*) skill="power-pages-code-site"; plugin="power-pages" ;;
             power-platform-code-apps-v*) skill="power-platform-code-apps"; plugin="code-apps" ;;
             copilot-studio-agent-engineering-v*) skill="copilot-studio-agent-engineering"; plugin="copilot-studio" ;;
+            access-to-power-platform-v*) skill="access-to-power-platform"; plugin="access-migration" ;;
             *) echo "Unsupported skill tag ${GITHUB_REF_NAME}." >&2; exit 1 ;;
           esac
           version="$(tr -d '[:space:]' < "plugins/${plugin}/skills/${skill}/VERSION")"
@@ -41,7 +43,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p release
-          for pair in "power-pages-code-site:power-pages" "power-platform-code-apps:code-apps" "copilot-studio-agent-engineering:copilot-studio"; do
+          for pair in "power-pages-code-site:power-pages" "power-platform-code-apps:code-apps" "copilot-studio-agent-engineering:copilot-studio" "access-to-power-platform:access-migration"; do
             skill="${pair%%:*}"
             plugin="${pair##*:}"
             cp -R "plugins/${plugin}/skills/${skill}" "release/${skill}"
@@ -58,4 +60,5 @@ jobs:
             power-pages-code-site.zip
             power-platform-code-apps.zip
             copilot-studio-agent-engineering.zip
+            access-to-power-platform.zip
           generate_release_notes: true

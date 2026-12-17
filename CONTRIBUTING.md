@@ -30,11 +30,11 @@ Use explicit placeholders such as `<environment-url>`, `<website-id>`,
 
 ## Repository layout
 
-The library is an Open Plugins marketplace. `marketplace.json` at the root lists
+The library is an Open Plugins marketplace. `.claude-plugin/marketplace.json` lists
 each plugin, and every plugin lives under `plugins/<plugin>/`:
 
 ```text
-marketplace.json
+.claude-plugin/marketplace.json
 plugins/<plugin>/.plugin/plugin.json
 plugins/<plugin>/skills/<skill-name>/{SKILL.md,VERSION,CHANGELOG.md,references/}
 ```
@@ -46,6 +46,7 @@ Current plugin-to-skill mapping:
 | `copilot-studio` | `copilot-studio-agent-engineering` |
 | `power-pages` | `power-pages-code-site` |
 | `code-apps` | `power-platform-code-apps` |
+| `access-migration` | `access-to-power-platform` |
 
 ## Updating a skill
 
@@ -77,6 +78,7 @@ Supported release tags are currently:
 power-pages-code-site-v<version>
 power-platform-code-apps-v<version>
 copilot-studio-agent-engineering-v<version>
+access-to-power-platform-v<version>
 ```
 
 The release workflow validates every skill and publishes all ZIP packages so

@@ -59,6 +59,18 @@ const skills = [
       'blob:',
     ],
   },
+  {
+    name: 'access-to-power-platform',
+    plugin: 'access-migration',
+    guide: 'references/decision-and-mapping.md',
+    requiredTerms: [
+      'migration-contract.json',
+      'automationPlan',
+      'Model-Driven App',
+      'Alternate Key',
+      'twoPassSelfRefTables',
+    ],
+  },
 ]
 
 function fail(message) {
@@ -166,15 +178,15 @@ for (const definition of skills) {
 
 let marketplace
 try {
-  marketplace = JSON.parse(await readFile(path.join(root, 'marketplace.json'), 'utf8'))
+  marketplace = JSON.parse(await readFile(path.join(root, '.claude-plugin', 'marketplace.json'), 'utf8'))
 } catch {
-  fail('marketplace.json is missing or not valid JSON.')
+  fail('.claude-plugin/marketplace.json is missing or not valid JSON.')
 }
 if (marketplace) {
-  if (!marketplace.name) fail('marketplace.json must have a name.')
+  if (!marketplace.name) fail('.claude-plugin/marketplace.json must have a name.')
   const listed = new Set((marketplace.plugins || []).map((plugin) => plugin.name))
   for (const definition of skills) {
-    if (!listed.has(definition.plugin)) fail(`marketplace.json does not list plugin ${definition.plugin}.`)
+    if (!listed.has(definition.plugin)) fail(`.claude-plugin/marketplace.json does not list plugin ${definition.plugin}.`)
   }
 }
 

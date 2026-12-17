@@ -36,8 +36,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if [[ "$skill_name" != "power-pages-code-site" && "$skill_name" != "power-platform-code-apps" && "$skill_name" != "copilot-studio-agent-engineering" ]]; then
-  echo "--skill must be power-pages-code-site, power-platform-code-apps, or copilot-studio-agent-engineering" >&2
+if [[ "$skill_name" != "power-pages-code-site" && "$skill_name" != "power-platform-code-apps" && "$skill_name" != "copilot-studio-agent-engineering" && "$skill_name" != "access-to-power-platform" ]]; then
+  echo "--skill must be power-pages-code-site, power-platform-code-apps, copilot-studio-agent-engineering, or access-to-power-platform" >&2
   exit 2
 fi
 
@@ -51,6 +51,9 @@ case "$skill_name" in
     ;;
   copilot-studio-agent-engineering)
     expected_guide="references/lifecycle-and-tests.md"
+    ;;
+  access-to-power-platform)
+    expected_guide="references/decision-and-mapping.md"
     ;;
 esac
 

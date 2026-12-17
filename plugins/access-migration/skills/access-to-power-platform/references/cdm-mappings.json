@@ -1,0 +1,65 @@
+{
+  "contact": {
+    "logicalName": "contact",
+    "entitySetName": "contacts",
+    "displayName": "Contact",
+    "pluralName": "Contacts",
+    "primaryNameColumn": "fullname",
+    "platformComputedPrimaryName": true,
+    "ownership": "User/Team",
+    "standardFieldPatterns": {
+      "^(FirstName|First_Name|FName)$": "firstname",
+      "^(LastName|Last_Name|LName|Surname)$": "lastname",
+      "^(MiddleName|Middle_Name)$": "middlename",
+      "^(Email|EmailAddress|Email_Address)$": "emailaddress1",
+      "^(Phone|PhoneNumber|Telephone|HomePhone|WorkPhone)$": "telephone1",
+      "^(Mobile|MobilePhone|CellPhone)$": "mobilephone",
+      "^(JobTitle|Title)$": "jobtitle",
+      "^(BirthDate|DateOfBirth|DOB)$": "birthdate",
+      "^(Notes|Description|Comments)$": "description",
+      "^(Website|WebsiteUrl)$": "websiteurl",
+      "^(StreetLine1|Address1|Street)$": "address1_line1",
+      "^(StreetLine2|Address2)$": "address1_line2",
+      "^(City)$": "address1_city",
+      "^(State|StateOrProvince|Province)$": "address1_stateorprovince",
+      "^(PostalCode|Zip|ZipCode)$": "address1_postalcode",
+      "^(Country)$": "address1_country"
+    }
+  },
+  "account": {
+    "logicalName": "account",
+    "entitySetName": "accounts",
+    "displayName": "Account",
+    "pluralName": "Accounts",
+    "primaryNameColumn": "name",
+    "platformComputedPrimaryName": false,
+    "ownership": "User/Team",
+    "standardFieldPatterns": {
+      "^(CompanyName|AccountName|OrganizationName|PublisherName|SupplierName|VendorName|Name)$": "name",
+      "^(AccountNumber|CustomerCode|VendorCode)$": "accountnumber",
+      "^(Email|EmailAddress)$": "emailaddress1",
+      "^(Phone|PhoneNumber|Telephone)$": "telephone1",
+      "^(Website|WebsiteUrl)$": "websiteurl",
+      "^(Notes|Description)$": "description",
+      "^(StreetLine1|Address1|Street)$": "address1_line1",
+      "^(City)$": "address1_city",
+      "^(State|StateOrProvince)$": "address1_stateorprovince",
+      "^(PostalCode|Zip|ZipCode)$": "address1_postalcode",
+      "^(Country)$": "address1_country"
+    }
+  },
+  "incident": {
+    "logicalName": "incident",
+    "entitySetName": "incidents",
+    "displayName": "Case",
+    "pluralName": "Cases",
+    "primaryNameColumn": "title",
+    "platformComputedPrimaryName": false,
+    "ownership": "User/Team",
+    "standardFieldPatterns": {
+      "^(Title|Subject|CaseTitle|Summary)$": "title",
+      "^(TicketNumber|CaseNumber|OrderNumber)$": "ticketnumber",
+      "^(Description|Notes|Details)$": "description"
+    }
+  }
+}

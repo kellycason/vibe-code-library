@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('power-pages-code-site', 'power-platform-code-apps', 'copilot-studio-agent-engineering')]
+    [ValidateSet('power-pages-code-site', 'power-platform-code-apps', 'copilot-studio-agent-engineering', 'access-to-power-platform')]
     [string]$Skill = 'power-pages-code-site',
 
     [ValidateSet('Workspace', 'Global')]
@@ -20,6 +20,7 @@ $expectedGuide = switch ($skillName) {
     'power-pages-code-site' { 'references\power-pages-code-site-scaffolding-guide.md' }
     'power-platform-code-apps' { 'references\power-platform-code-apps-field-guide.md' }
     'copilot-studio-agent-engineering' { 'references\lifecycle-and-tests.md' }
+    'access-to-power-platform' { 'references\decision-and-mapping.md' }
 }
 
 if ($Version -eq 'latest') {
