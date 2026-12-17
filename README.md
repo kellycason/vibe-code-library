@@ -18,6 +18,7 @@ Add the marketplace once, then install any plugin:
 /plugin install copilot-studio@vibe-code-library
 /plugin install power-pages@vibe-code-library
 /plugin install code-apps@vibe-code-library
+/plugin install access-migration@vibe-code-library
 ```
 
 ## Plugins
@@ -27,6 +28,7 @@ Add the marketplace once, then install any plugin:
 | `copilot-studio` | Copilot Studio Agent Engineering | [Open](plugins/copilot-studio/skills/copilot-studio-agent-engineering/) | [ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/copilot-studio-agent-engineering.zip) |
 | `power-pages` | Power Pages Code Site | [Open](plugins/power-pages/skills/power-pages-code-site/) | [ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/power-pages-code-site.zip) |
 | `code-apps` | Power Platform Code Apps | [Open](plugins/code-apps/skills/power-platform-code-apps/) | [ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/power-platform-code-apps.zip) |
+| `access-migration` | Access to Power Platform | [Open](plugins/access-migration/skills/access-to-power-platform/) | [ZIP](https://github.com/kellycason/vibe-code-library/releases/latest/download/access-to-power-platform.zip) |
 
 ## copilot-studio
 
@@ -83,6 +85,26 @@ Prefer a manual install? Unzip the ZIP into
 `~/.copilot/skills/power-platform-code-apps/` globally. See the
 [skill README](plugins/code-apps/skills/power-platform-code-apps/README.md) for
 installers, version pinning, updates, and example prompts.
+
+## access-migration
+
+Helps coding agents triage, extract, assess, plan, migrate, and document
+Microsoft Access databases (`.accdb`/`.mdb`) into Power Platform solutions
+using deterministic PowerShell scripts, a canonical `migration-contract.json`,
+hybrid CDM/Dataverse modeling, 2-pass idempotent data migration, and
+Model-Driven App deployment.
+
+Short link: https://kellycason.github.io/vibe-code-library/#access-to-power-platform
+
+```text
+/plugin install access-migration@vibe-code-library
+```
+
+Prefer a manual install? Unzip the ZIP into
+`.github/skills/access-to-power-platform/` for one workspace or
+`~/.copilot/skills/access-to-power-platform/` globally. See the
+[skill README](plugins/access-migration/skills/access-to-power-platform/README.md)
+for installers, version pinning, updates, and example prompts.
 
 ## Contributing
 

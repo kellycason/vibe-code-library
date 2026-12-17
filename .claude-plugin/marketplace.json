@@ -4,7 +4,7 @@
     "name": "Kelly Cason"
   },
   "metadata": {
-    "description": "Vibe coding plugins for Power Platform development with GitHub Copilot and Claude Code — reusable skills for Copilot Studio, Power Pages, and Power Apps code apps.",
+    "description": "Vibe coding plugins for Power Platform development with GitHub Copilot and Claude Code — reusable skills for Copilot Studio, Power Pages, Power Apps code apps, and Access-to-Power Platform migrations.",
     "pluginRoot": "."
   },
   "plugins": [
@@ -19,6 +19,10 @@
     {
       "name": "code-apps",
       "source": "./plugins/code-apps"
+    },
+    {
+      "name": "access-migration",
+      "source": "./plugins/access-migration"
     }
   ]
 }
